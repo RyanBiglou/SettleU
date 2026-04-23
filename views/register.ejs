@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-10 items-center">
+  <div class="hidden md:block">
+    <span class="inline-flex items-center gap-2 bg-berkeley-blue/10 text-berkeley-blue text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Verified Bears only</span>
+    <h1 class="font-display text-5xl text-berkeley-blue mt-4 leading-tight">Join the campus sublet network.</h1>
+    <p class="mt-4 text-lg text-berkeley-ink/70 max-w-md">
+      Register with your <span class="font-semibold text-berkeley-blue">@berkeley.edu</span> email
+      to post your lease or message others. We don't show your email publicly.
+    </p>
+
+    <div class="relative mt-8 h-60 bg-berkeley-gold rounded-[28px] shadow-card hero-campanile"></div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-card border border-berkeley-blue/10 p-8">
+    <h2 class="font-display text-3xl text-berkeley-blue">Create your account</h2>
+    <p class="text-sm text-berkeley-ink/60 mt-1">Only <span class="font-semibold">berkeley.edu</span> emails are accepted.</p>
+
+    <% if (error) { %>
+      <div class="mt-4 rounded-xl px-3 py-2 bg-red-100 text-red-800 text-sm border border-red-200"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/register" class="mt-6 space-y-4">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Full name</span>
+        <input required name="name" value="<%= form.name || '' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" placeholder="Oski Bear" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Berkeley email</span>
+        <input required name="email" type="email" value="<%= form.email || '' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" placeholder="oski@berkeley.edu" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Password</span>
+        <input required name="password" type="password" minlength="8" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" placeholder="At least 8 characters" />
+      </label>
+      <button class="w-full bg-berkeley-blue text-berkeley-gold font-bold py-3 rounded-xl hover:bg-berkeley-blue2 transition shadow-card">Create account</button>
+    </form>
+
+    <p class="text-sm text-berkeley-ink/60 mt-4 text-center">
+      Already have an account? <a href="/login" class="text-berkeley-blue font-semibold underline">Sign in</a>.
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

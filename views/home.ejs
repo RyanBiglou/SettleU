@@ -1,0 +1,110 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 pt-12 pb-16 grid md:grid-cols-5 gap-10 items-center">
+    <div class="md:col-span-3">
+      <span class="inline-flex items-center gap-2 bg-berkeley-blue/10 text-berkeley-blue text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-berkeley-gold"></span>
+        For Berkeley students, by Berkeley students
+      </span>
+      <h1 class="font-display text-5xl md:text-6xl text-berkeley-blue mt-4 leading-[1.05]">
+        Sublet your lease.<br/>
+        Settle into the next one.
+      </h1>
+      <p class="mt-5 text-lg text-berkeley-ink/80 max-w-xl">
+        A trusted marketplace for UC Berkeley students to post, find, and negotiate
+        subleases. Verified <span class="font-semibold">berkeley.edu</span> accounts only.
+      </p>
+
+      <form method="get" action="/" class="mt-8 bg-white rounded-2xl shadow-card p-3 flex items-center gap-2">
+        <div class="pl-3 text-berkeley-blue/60">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </div>
+        <input name="q" value="<%= filters.q %>" placeholder="Northside studio, summer, under $1500…" class="flex-1 px-2 py-3 outline-none placeholder:text-berkeley-ink/40" />
+        <button class="bg-berkeley-blue text-berkeley-gold font-semibold px-5 py-3 rounded-xl hover:bg-berkeley-blue2 transition">Search</button>
+      </form>
+
+      <div class="flex flex-wrap gap-2 mt-5">
+        <% const terms = [['summer','Summer'],['fall','Fall'],['spring','Spring'],['academic','Academic Year']]; %>
+        <% terms.forEach(([v, label]) => { %>
+          <a href="/?term=<%= v %>" class="px-4 py-2 rounded-full text-sm font-semibold transition <%= filters.term === v ? 'chip-active' : 'bg-white text-berkeley-blue border border-berkeley-blue/20 hover:bg-berkeley-stone' %>"><%= label %></a>
+        <% }); %>
+        <a href="/?maxPrice=1200" class="px-4 py-2 rounded-full text-sm font-semibold bg-white text-berkeley-blue border border-berkeley-blue/20 hover:bg-berkeley-stone">Under $1200</a>
+        <a href="/?bedrooms=2" class="px-4 py-2 rounded-full text-sm font-semibold bg-white text-berkeley-blue border border-berkeley-blue/20 hover:bg-berkeley-stone">2+ bedrooms</a>
+        <% if (filters.term || filters.maxPrice || filters.bedrooms || filters.q) { %>
+          <a href="/" class="px-4 py-2 rounded-full text-sm font-semibold text-berkeley-blue underline">Clear filters</a>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="md:col-span-2 relative h-[360px] hidden md:block">
+      <div class="absolute inset-0 bg-berkeley-gold rounded-[32px] shadow-card hero-campanile opacity-90"></div>
+      <div class="absolute -bottom-4 -right-4 bg-berkeley-blue text-white rounded-2xl px-5 py-4 shadow-card max-w-[220px]">
+        <div class="text-xs uppercase tracking-widest text-berkeley-gold font-bold">Live listings</div>
+        <div class="text-3xl font-display mt-1"><%= listings.length %> sublets</div>
+        <div class="text-xs text-berkeley-gold/80 mt-1">Updated just now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6">
+  <div class="flex items-end justify-between gap-4 mb-6">
+    <div>
+      <h2 class="font-display text-3xl text-berkeley-blue">Latest sublets</h2>
+      <p class="text-sm text-berkeley-ink/60">Showing <%= listings.length %> listing<%= listings.length === 1 ? '' : 's' %></p>
+    </div>
+    <% if (currentUser) { %>
+      <a href="/listings/new" class="bg-berkeley-blue text-berkeley-gold font-semibold px-4 py-2.5 rounded-xl hover:bg-berkeley-blue2 transition">+ Post a sublet</a>
+    <% } %>
+  </div>
+
+  <% if (listings.length === 0) { %>
+    <div class="bg-white rounded-2xl border border-berkeley-blue/10 p-10 text-center">
+      <div class="font-display text-2xl text-berkeley-blue">No listings match your search.</div>
+      <p class="text-berkeley-ink/60 mt-2">Try clearing filters or check back later.</p>
+      <a href="/" class="inline-block mt-4 px-4 py-2 rounded-xl bg-berkeley-gold text-berkeley-blue font-semibold">Reset</a>
+    </div>
+  <% } else { %>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% listings.forEach(l => { %>
+        <a href="/listings/<%= l.id %>" class="group bg-white rounded-2xl overflow-hidden border border-berkeley-blue/10 shadow-card hover:-translate-y-0.5 hover:shadow-xl transition">
+          <div class="relative aspect-[4/3] bg-berkeley-stone">
+            <% if (l.image_url) { %>
+              <img src="<%= l.image_url %>" alt="<%= l.title %>" class="w-full h-full object-cover" />
+            <% } else { %>
+              <div class="w-full h-full hero-campanile opacity-60"></div>
+            <% } %>
+            <div class="absolute top-3 left-3 flex gap-2">
+              <span class="bg-berkeley-blue text-berkeley-gold text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full"><%= l.term %></span>
+              <% if (l.furnished) { %><span class="bg-white/90 text-berkeley-blue text-[11px] font-bold px-2.5 py-1 rounded-full">Furnished</span><% } %>
+            </div>
+            <div class="absolute bottom-3 right-3 bg-berkeley-gold text-berkeley-blue font-bold px-3 py-1 rounded-full shadow">
+              $<%= l.price %>/mo
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display text-xl text-berkeley-blue leading-snug group-hover:underline"><%= l.title %></h3>
+            </div>
+            <div class="mt-1 text-sm text-berkeley-ink/70"><%= l.neighborhood || l.address %></div>
+            <div class="mt-3 flex items-center gap-3 text-xs text-berkeley-ink/70">
+              <span><%= l.bedrooms %> bd</span>
+              <span>·</span>
+              <span><%= l.bathrooms %> ba</span>
+              <span>·</span>
+              <span><%= new Date(l.start_date).toLocaleDateString(undefined, {month:'short', day:'numeric'}) %> – <%= new Date(l.end_date).toLocaleDateString(undefined, {month:'short', day:'numeric'}) %></span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-berkeley-blue/10 text-xs text-berkeley-ink/60 flex items-center justify-between">
+              <span>Posted by <span class="font-semibold text-berkeley-blue"><%= l.seller_name.split(' ')[0] %></span></span>
+              <span class="text-berkeley-blue font-semibold">View →</span>
+            </div>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

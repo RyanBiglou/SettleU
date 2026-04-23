@@ -1,0 +1,76 @@
+<header class="relative overflow-hidden bg-berkeley-gold border-b-4 border-berkeley-blue">
+  <div class="campanile-bg" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3 group">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" class="drop-shadow-sm" aria-hidden="true">
+        <rect x="2" y="2" width="42" height="42" rx="10" fill="#003262"/>
+        <path d="M13 32 L13 20 L18 15 L23 20 L23 11 L28 15 L28 20 L33 20 L33 32 Z" fill="#FDB515"/>
+        <rect x="17" y="24" width="3" height="8" fill="#003262"/>
+        <rect x="26" y="24" width="3" height="8" fill="#003262"/>
+      </svg>
+      <div class="leading-tight">
+        <div class="font-display text-3xl tracking-tight text-berkeley-blue">SettleU</div>
+        <div class="text-xs font-semibold uppercase tracking-[0.18em] text-berkeley-blue/70">Berkeley Sublets</div>
+      </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-berkeley-blue">
+      <a href="/" class="px-3 py-2 rounded-full hover:bg-white/40 transition">Browse</a>
+      <% if (currentUser) { %>
+        <a href="/listings/new" class="px-3 py-2 rounded-full hover:bg-white/40 transition">Post a sublet</a>
+        <a href="/listings/mine" class="px-3 py-2 rounded-full hover:bg-white/40 transition">My listings</a>
+        <a href="/messages" class="px-3 py-2 rounded-full hover:bg-white/40 transition relative">
+          Inbox
+          <% if (unreadCount > 0) { %>
+            <span class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-berkeley-blue text-berkeley-gold text-[11px] font-bold flex items-center justify-center"><%= unreadCount %></span>
+          <% } %>
+        </a>
+      <% } %>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <% if (currentUser) { %>
+        <div class="hidden sm:flex items-center gap-3 bg-berkeley-blue text-white pl-2 pr-1 py-1 rounded-full shadow-card">
+          <div class="w-8 h-8 rounded-full bg-berkeley-gold text-berkeley-blue font-bold flex items-center justify-center">
+            <%= currentUser.name.charAt(0).toUpperCase() %>
+          </div>
+          <div class="text-sm leading-tight pr-1">
+            <div class="font-semibold flex items-center gap-1">
+              <%= currentUser.name.split(' ')[0] %>
+              <% if (currentUser.email_verified_at) { %>
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" class="text-berkeley-gold" aria-label="Verified">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.7-9.3a1 1 0 00-1.4-1.4L9 10.6 7.7 9.3a1 1 0 00-1.4 1.4l2 2a1 1 0 001.4 0l4-4z"/>
+                </svg>
+              <% } %>
+            </div>
+            <div class="text-[11px] text-berkeley-gold/80"><%= currentUser.email %></div>
+          </div>
+          <form method="post" action="/logout" class="ml-1">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button class="bg-berkeley-gold text-berkeley-blue text-xs font-bold px-3 py-2 rounded-full hover:bg-white transition">Sign out</button>
+          </form>
+        </div>
+      <% } else { %>
+        <a href="/login" class="px-4 py-2 rounded-full text-sm font-semibold text-berkeley-blue hover:bg-white/40 transition">Sign in</a>
+        <a href="/register" class="px-4 py-2 rounded-full text-sm font-semibold bg-berkeley-blue text-berkeley-gold hover:bg-berkeley-blue2 transition shadow-card">Create account</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+
+<% if (currentUser && !currentUser.email_verified_at) { %>
+  <div class="bg-berkeley-blue text-berkeley-gold">
+    <div class="max-w-7xl mx-auto px-6 py-2.5 text-sm flex items-center justify-between gap-4">
+      <span>Verify your <strong><%= currentUser.email %></strong> to post sublets or message others.</span>
+      <a href="/verify" class="bg-berkeley-gold text-berkeley-blue font-semibold px-3 py-1 rounded-full text-xs hover:bg-white transition">Verify now</a>
+    </div>
+  </div>
+<% } %>
+
+<% if (flash) { %>
+  <div class="max-w-7xl mx-auto px-6 mt-4">
+    <div class="rounded-xl px-4 py-3 text-sm font-medium <%= flash.type === 'error' ? 'bg-red-100 text-red-800 border border-red-200' : 'bg-green-100 text-green-800 border border-green-200' %>">
+      <%= flash.message %>
+    </div>
+  </div>
+<% } %>

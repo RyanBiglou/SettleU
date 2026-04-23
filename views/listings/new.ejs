@@ -1,0 +1,93 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="max-w-3xl mx-auto px-6 py-10">
+  <a href="/" class="text-sm text-berkeley-blue font-semibold">← Back to browse</a>
+  <h1 class="font-display text-4xl text-berkeley-blue mt-2">Post your sublet</h1>
+  <p class="text-berkeley-ink/70 mt-1">Be honest and detailed — verified Bears only see this listing.</p>
+
+  <% if (error) { %>
+    <div class="mt-4 rounded-xl px-3 py-2 bg-red-100 text-red-800 text-sm border border-red-200"><%= error %></div>
+  <% } %>
+
+  <form method="post" action="/listings/new" enctype="multipart/form-data" class="mt-8 space-y-6 bg-white rounded-2xl shadow-card border border-berkeley-blue/10 p-6 md:p-8">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <label class="block">
+      <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Title</span>
+      <input required name="title" maxlength="120" value="<%= form.title || '' %>" placeholder="Sunny Northside studio steps to campus" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+    </label>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Address</span>
+        <input required name="address" value="<%= form.address || '' %>" placeholder="2512 Hearst Ave" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Neighborhood</span>
+        <input name="neighborhood" value="<%= form.neighborhood || '' %>" placeholder="Northside, Southside, Downtown…" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Price / month (USD)</span>
+        <input required type="number" min="1" name="price" value="<%= form.price || '' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Bedrooms</span>
+        <input required type="number" min="0" step="1" name="bedrooms" value="<%= form.bedrooms || '1' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Bathrooms</span>
+        <input required type="number" min="0.5" step="0.5" name="bathrooms" value="<%= form.bathrooms || '1' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Start date</span>
+        <input required type="date" name="start_date" value="<%= form.start_date || '' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">End date</span>
+        <input required type="date" name="end_date" value="<%= form.end_date || '' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Term</span>
+        <select name="term" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none">
+          <% ['summer','fall','spring','academic','other'].forEach(t => { %>
+            <option value="<%= t %>" <%= form.term === t ? 'selected' : '' %>><%= t.charAt(0).toUpperCase() + t.slice(1) %></option>
+          <% }); %>
+        </select>
+      </label>
+    </div>
+
+    <label class="block">
+      <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Description</span>
+      <textarea required name="description" rows="6" minlength="20" placeholder="Tell Bears what's included: room type, building, roommates, commute, quirks…" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none"><%= form.description || '' %></textarea>
+    </label>
+
+    <div class="flex flex-wrap gap-4">
+      <label class="flex items-center gap-2 cursor-pointer select-none">
+        <input type="checkbox" name="furnished" value="1" <%= form.furnished ? 'checked' : '' %> class="h-5 w-5 accent-berkeley-blue" />
+        <span class="text-sm text-berkeley-ink/80">Furnished</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer select-none">
+        <input type="checkbox" name="utilities" value="1" <%= form.utilities ? 'checked' : '' %> class="h-5 w-5 accent-berkeley-blue" />
+        <span class="text-sm text-berkeley-ink/80">Utilities included</span>
+      </label>
+    </div>
+
+    <label class="block">
+      <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Photo (optional, ≤ 6MB)</span>
+      <input type="file" name="image" accept="image/*" class="mt-1 block w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-berkeley-gold file:text-berkeley-blue hover:file:bg-berkeley-gold2" />
+    </label>
+
+    <div class="flex gap-3 pt-2">
+      <button class="bg-berkeley-blue text-berkeley-gold font-bold px-6 py-3 rounded-xl hover:bg-berkeley-blue2 transition shadow-card">Publish listing</button>
+      <a href="/" class="px-6 py-3 rounded-xl font-semibold text-berkeley-blue hover:bg-berkeley-stone">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,32 @@
+{
+  "name": "settleu",
+  "version": "1.0.0",
+  "description": "UC Berkeley student lease subletting platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently -n css,app -c blue,green \"npm:build:css:watch\" \"node --watch server.js\"",
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -i ./src/styles.css -o ./public/css/app.css --minify",
+    "build:css:watch": "tailwindcss -i ./src/styles.css -o ./public/css/app.css --watch",
+    "vercel-build": "npm run build:css"
+  },
+  "dependencies": {
+    "@vercel/blob": "^0.27.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "csrf-csrf": "^3.1.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "pg": "^8.13.1",
+    "resend": "^4.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

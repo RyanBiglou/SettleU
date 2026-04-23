@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --berkeley-gold: #FDB515;
+  --berkeley-blue: #003262;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Campanile SVG silhouettes */
+.campanile-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' fill='none' stroke='%23003262' stroke-width='2.2'><path d='M100 20 L90 35 L110 35 Z'/><rect x='88' y='35' width='24' height='12'/><rect x='80' y='47' width='40' height='18'/><path d='M82 65 L82 120 M88 65 L88 120 M94 65 L94 120 M100 65 L100 120 M106 65 L106 120 M112 65 L112 120 M118 65 L118 120'/><rect x='78' y='120' width='44' height='6'/><rect x='76' y='126' width='48' height='80'/><circle cx='100' cy='150' r='8'/><path d='M100 144 L100 150 L105 153'/><rect x='83' y='170' width='10' height='30'/><rect x='107' y='170' width='10' height='30'/><rect x='95' y='165' width='10' height='35'/><rect x='40' y='206' width='120' height='6'/><path d='M20 230 Q40 215 70 225 T130 220 T180 230'/></svg>");
+  background-repeat: no-repeat;
+  background-position: left bottom -20px;
+  background-size: 340px auto;
+}
+
+.hero-campanile {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' fill='none' stroke='%23003262' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M100 18 L88 34 L112 34 Z'/><rect x='86' y='34' width='28' height='12'/><rect x='78' y='46' width='44' height='20'/><path d='M82 66 L82 122 M90 66 L90 122 M98 66 L98 122 M106 66 L106 122 M114 66 L114 122'/><rect x='76' y='122' width='48' height='6'/><rect x='74' y='128' width='52' height='84'/><circle cx='100' cy='154' r='9'/><path d='M100 147 L100 154 L107 158'/><rect x='82' y='174' width='10' height='34'/><rect x='108' y='174' width='10' height='34'/><rect x='95' y='170' width='10' height='38'/><path d='M36 212 L164 212'/><path d='M14 236 Q44 218 74 228 T134 222 T186 234'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.chip-active { background: var(--berkeley-blue); color: var(--berkeley-gold); }
+
+.prose-berk a {
+  color: var(--berkeley-blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(253, 181, 21, 0.6);
+  text-underline-offset: 3px;
+}
+
+.bubble-me {
+  background: linear-gradient(135deg, var(--berkeley-blue), #0b4a8a);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.bubble-them {
+  background: #fff;
+  color: #1a1a1a;
+  border: 1px solid #eadca4;
+  border-bottom-left-radius: 4px;
+}

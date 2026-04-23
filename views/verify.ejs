@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="max-w-xl mx-auto px-6 py-16">
+  <div class="bg-white rounded-2xl shadow-card border border-berkeley-blue/10 p-8 text-center">
+    <div class="mx-auto w-16 h-16 rounded-full bg-berkeley-gold flex items-center justify-center">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#003262" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    <h1 class="font-display text-3xl text-berkeley-blue mt-4">Check your Berkeley inbox</h1>
+    <p class="text-berkeley-ink/70 mt-2">
+      We sent a verification link to <span class="font-semibold text-berkeley-blue"><%= currentUser.email %></span>.
+      Click it to confirm your account and start posting or messaging.
+    </p>
+
+    <% if (resent) { %>
+      <div class="mt-5 rounded-xl px-4 py-3 bg-green-100 text-green-800 text-sm border border-green-200">
+        A new verification email is on the way.
+      </div>
+    <% } %>
+
+    <form method="post" action="/verify/resend" class="mt-6">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <button class="bg-berkeley-blue text-berkeley-gold font-bold px-5 py-3 rounded-xl hover:bg-berkeley-blue2 transition shadow-card">Resend verification email</button>
+    </form>
+
+    <p class="text-xs text-berkeley-ink/50 mt-6">
+      Wrong address? <a href="/logout-and-reregister" class="text-berkeley-blue underline">Sign out and create a new account.</a>
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

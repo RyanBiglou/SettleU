@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="max-w-md mx-auto px-6 py-16">
+  <div class="bg-white rounded-2xl shadow-card border border-berkeley-blue/10 p-8">
+    <h1 class="font-display text-3xl text-berkeley-blue">Welcome back</h1>
+    <p class="text-sm text-berkeley-ink/60 mt-1">Sign in with your berkeley.edu account.</p>
+
+    <% if (error) { %>
+      <div class="mt-4 rounded-xl px-3 py-2 bg-red-100 text-red-800 text-sm border border-red-200"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/login" class="mt-6 space-y-4">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Email</span>
+        <input required name="email" type="email" value="<%= form.email || '' %>" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" placeholder="oski@berkeley.edu" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-bold uppercase tracking-widest text-berkeley-blue/70">Password</span>
+        <input required name="password" type="password" class="mt-1 w-full rounded-xl border border-berkeley-blue/20 px-4 py-3 focus:border-berkeley-blue focus:ring-2 focus:ring-berkeley-gold outline-none" />
+      </label>
+      <button class="w-full bg-berkeley-blue text-berkeley-gold font-bold py-3 rounded-xl hover:bg-berkeley-blue2 transition shadow-card">Sign in</button>
+    </form>
+
+    <p class="text-sm text-berkeley-ink/60 mt-4 text-center">
+      New here? <a href="/register" class="text-berkeley-blue font-semibold underline">Create an account</a>.
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
